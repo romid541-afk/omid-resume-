@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>کافی‌شاپ نمونه ما</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background: linear-gradient(135deg, #fff8f0 0%, #f4e4c1 100%);
+      margin: 0;
+      padding: 0 20px 40px;
+      color: #5a3a00;
+      direction: rtl;
+    }
+    header {
+      background-color: #b35c00;
+      color: white;
+      padding: 30px 20px;
+      font-size: 36px;
+      font-weight: 900;
+      text-align: center;
+      letter-spacing: 3px;
+      border-radius: 0 0 30px 30px;
+      box-shadow: 0 6px 20px rgba(179, 92, 0, 0.6);
+      user-select: none;
+    }
+    section.intro {
+      max-width: 700px;
+      margin: 40px auto;
+      font-size: 22px;
+      line-height: 1.7;
+      text-align: center;
+      color: #7f5c00;
+      user-select: none;
+    }
+    /* گالری تصاویر */
+    section.portfolio {
+      max-width: 1100px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      justify-content: center;
+    }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 12px 30px rgba(179, 92, 0, 0.18);
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      cursor: default;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(179, 92, 0, 0.4);
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      filter: brightness(1);
+      transition: filter 0.3s ease;
+    }
+    .card:hover img {
+      filter: brightness(1.1);
+    }
+    .desc {
+      padding: 18px 15px;
+      font-weight: 700;
+      font-size: 19px;
+      color: #9c5d00;
+      background: #fff8f0;
+      border-top: 2px solid #e2c8a1;
+      letter-spacing: 0.7px;
+    }
+
+    /* منو */
+    section.menu {
+      max-width: 900px;
+      background: #fff8f0;
+      border-radius: 25px;
+      box-shadow: 0 10px 35px rgba(179, 92, 0, 0.25);
+      padding: 40px 35px;
+      margin: 50px auto 70px;
+      user-select: none;
+    }
+    section.menu h2 {
+      font-size: 32px;
+      font-weight: 900;
+      color: #b35c00;
+      text-align: center;
+      margin-bottom: 45px;
+      letter-spacing: 2px;
+    }
+    .menu-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      justify-content: center;
+    }
+    .menu-item {
+      background: white;
+      border: 2px solid #d9b87e;
+      border-radius: 20px;
+      width: 220px;
+      padding: 22px 20px;
+      box-shadow: 0 8px 22px rgba(179, 92, 0, 0.22);
+      transition: box-shadow 0.3s ease;
+      cursor: default;
+      text-align: center;
+      font-weight: 700;
+      color: #7f5c00;
+      font-size: 18px;
+      letter-spacing: 0.4px;
+    }
+    .menu-item:hover {
+      box-shadow: 0 16px 48px rgba(179, 92, 0, 0.45);
+    }
+    .menu-item h3 {
+      margin-bottom: 15px;
+      font-size: 23px;
+      color: #a95f00;
+      user-select: text;
+    }
+    .menu-item p {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      user-select: text;
+    }
+
+    /* فرم ثبت سفارش */
+    form.order-form {
+      max-width: 420px;
+      margin: 40px auto 0;
+      text-align: right;
+      font-weight: 700;
+      font-size: 18px;
+      color: #7f5c00;
+    }
+    form.order-form label {
+      display: block;
+      margin-bottom: 8px;
+    }
+    form.order-form input,
+    form.order-form select {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 22px;
+      font-size: 17px;
+      border: 2px solid #d9b87e;
+      border-radius: 14px;
+      transition: border-color 0.3s ease;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      color: #5a3a00;
+    }
+    form.order-form input:focus,
+    form.order-form select:focus {
+      border-color: #b35c00;
+      outline: none;
+    }
+    form.order-form button {
+      width: 100%;
+      background-color: #b35c00;
+      border: none;
+      padding: 16px 0;
+      color: white;
+      font-size: 22px;
+      font-weight: 900;
+      border-radius: 16px;
+      cursor: pointer;
+      letter-spacing: 2px;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+    }
+    form.order-form button:hover {
+      background-color: #8b4400;
+      box-shadow: 0 8px 30px rgba(139, 68, 0, 0.7);
+    }
+
+    /* فوتر */
+    footer {
+      max-width: 900px;
+      margin: 40px auto 30px;
+      text-align: center;
+      color: #7f6e4f;
+      font-size: 16px;
+      user-select: none;
+      border-top: 2px solid #d9b87e;
+      padding-top: 20px;
+    }
+    footer .contact-info {
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    /* آیکون‌های شبکه‌های اجتماعی */
+    .social-icons {
+      margin-top: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+    }
+    .social-icons a {
+      color: #b35c00;
+      transition: color 0.3s ease;
+      font-size: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .social-icons a:hover {
+      color: #8b4400;
+    }
+    .social-icons svg {
+      width: 28px;
+      height: 28px;
+      fill: currentColor;
+      vertical-align: middle;
+    }
+
+    /* ریسپانسیو */
+    @media (max-width: 520px) {
+      section.portfolio {
+        grid-template-columns: 1fr;
+      }
+      .menu-items {
+        flex-direction: column;
+        align-items: center;
+      }
+      .menu-item {
+        width: 95%;
+      }
+      form.order-form {
+        max-width: 95%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>کافی‌شاپ نمونه ما</header>
+
+<section class="intro">
+  <p>به دنیای دلپذیر قهوه‌های تازه و فضای گرم کافی‌شاپ ما خوش آمدید. از منوی متنوع و محیط آرامش‌بخش لذت ببرید.</p>
+</section>
+
+<section class="portfolio">
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?auto=format&fit=crop&w=600&q=80" alt="فنجان اسپرسو" />
+    <div class="desc">فنجان اسپرسوی تازه با عطر دل‌انگیز و غلظت مناسب</div>
+  </div>
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=600&q=80" alt="کاپوچینو با شیر کف‌کرده" />
+    <div class="desc">کاپوچینو با شیر کف‌کرده و طعم بی‌نظیر</div>
+  </div>
+</section>
+
+<section class="menu">
+  <h2>منوی کافی‌شاپ</h2>
+  <div class="menu-items">
+    <div class="menu-item">
+      <h3>قهوه اسپرسو</h3>
+      <p>قهوه غلیظ و خوش‌طعم - ۱۵,۰۰۰ تومان</p>
+    </div>
+    <div class="menu-item">
+      <h3>کاپوچینو</h3>
+      <p>قهوه با شیر کف‌کرده - ۲۰,۰۰۰ تومان</p>
+    </div>
+    <div class="menu-item">
+      <h3>قهوه آمریکانو</h3>
+      <p>قهوه رقیق‌تر با طعمی ملایم - ۱۸,۰۰۰ تومان</p>
+    </div>
+    <div class="menu-item">
+      <h3>لاته</h3>
+      <p>قهوه با شیر داغ - ۲۲,۰۰۰ تومان</p>
+    </div>
+    <div class="menu-item">
+      <h3>کیک شکلاتی</h3>
+      <p>کیک تازه خانگی - ۲۵,۰۰۰ تومان</p>
+    </div>
+    <div class="menu-item">
+      <h3>دونات</h3>
+      <p>دونات نرم و خوش‌طعم - ۱۲,۰۰۰ تومان</p>
+    </div>
+  </div>
+
+  <h2>ثبت سفارش</h2>
+  <form class="order-form" onsubmit="return confirm('سفارش شما ثبت شد!');">
+    <label for="name">نام شما:</label>
+    <input type="text" id="name" name="name" required />
+
+    <label for="phone">شماره تماس:</label>
+    <input type="tel" id="phone" name="phone" required pattern="[0-9]{10,11}" placeholder="مثال: 09123456789" />
+
+    <label for="item">انتخاب سفارش:</label>
+    <select id="item" name="item" required>
+      <option value="">لطفا انتخاب کنید</option>
+      <option value="espresso">قهوه اسپرسو</option>
+      <option value="cappuccino">کاپوچینو</option>
+      <option value="americano">قهوه آمریکانو</option>
+      <option value="latte">لاته</option>
+      <option value="cake">کیک شکلاتی</option>
+      <option value="donut">دونات</option>
+    </select>
+
+    <button type="submit">ارسال سفارش</button>
+  </form>
+</section>
+
+<footer>
+  <div class="contact-info">
+    تماس با ما: ۰۹۱۲۳۴۵۶۷۸۹ | آدرس: تهران، خیابان نمونه، پلاک ۱۲۳
+  </div>
+  <div class="social-icons">
+    <a href="https://instagram.com/yourpage" target="_blank" aria-label="اینستاگرام">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M7.75 2A5.75 5.75 0 002 7.75v8.5A5.75 5.75 0 007
